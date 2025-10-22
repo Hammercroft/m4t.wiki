@@ -1,0 +1,1 @@
+The program used to chat with a peer. The peer may be another user, or an entire multi-user mediation hub.
