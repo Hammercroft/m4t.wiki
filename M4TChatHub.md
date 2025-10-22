@@ -1,0 +1,1 @@
+Mediates between many connecting users to facilitate multi-user chat.
