@@ -1,3 +1,5 @@
+*(If latest release is still older than Oct 23, 2025 - then disregard this page...)*
+
 # Overview
 The M4T messaging model is built around a 1:1 communication structure. Each peer sends messages to the other by:
 - Composing a **payload** consisting of:
@@ -114,5 +116,5 @@ Signals connectivity, sent periodically (ideally every 3 seconds).
 
 - A client sends a **SALVE** semaphore.  
 - The hub replies with **E2SALVE**, including a **session number**.  
-- The client is registered as a session recipient for all relayed messages.  
+- The client is registered as a session, and will now be a recipient for relayed messages. 
 - The client must use the assigned **session discriminator** for all subsequent payloads.
