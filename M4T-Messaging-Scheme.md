@@ -74,7 +74,7 @@ Acknowledges a user joining the hub and assigns a session number.
 **Where**:
   - `<acknowledged_hmac>`: the acknowledged identity of the other peer.
   - `<self>`: hub’s identifying HMAC string.
-  - `<session>`: session ID that the client must use in all subsequent payloads.
+  - `<session>`: session discriminator that the client must use in all subsequent payloads.
 
 > **Note:** The hub should always send the same `<self>` string and retain it for the duration of its lifetime.
 
@@ -85,7 +85,7 @@ Indicates a *chat message* has been received.
 
 **Where**:
   - `<msg_id>`: transient message ID of the acknowledged payload.
-  - `<session>`: session ID from the acknowledged payload.
+  - `<session>`: session discriminator from the acknowledged payload.
   - `<acknowledged_msg>`: content of the acknowledged chat message (may be modified to include hub-specific decorations, such as nicknames).
 
 > **Note:** The message modification may be necessary for clients in hubs to see their own messages with appropriate context.
@@ -115,4 +115,4 @@ Signals connectivity, sent periodically (ideally every 3 seconds).
 - A client sends a **SALVE** semaphore.  
 - The hub replies with **E2SALVE**, including a **session number**.  
 - The client is registered as a session recipient for all relayed messages.  
-- The client must use the assigned **session ID** for all subsequent payloads.
+- The client must use the assigned **session discriminator** for all subsequent payloads.
