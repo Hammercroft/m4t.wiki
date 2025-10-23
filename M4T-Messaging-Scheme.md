@@ -51,7 +51,6 @@ Indicates the sender is active.
 `|^~SALVE <self>`
 
 **Where**:
-  - `<acknowledged_hmac>`: the acknowledged identity of the other peer.
   - `<self>`: a self-identifying HMAC string.
 
 > **Note:** The sender should always send the same `<self>` string and should be retained in the sender's memory for the duration of the sender's chat program lifetime.
