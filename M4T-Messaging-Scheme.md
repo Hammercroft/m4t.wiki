@@ -80,16 +80,16 @@ Acknowledges a user joining the hub and assigns a session number.
 > **Note:** The hub should always send the same `<self>` string and retain it for the duration of its lifetime.
 
 ## General Message Acknowledgement (GMA)
-Indicates a chat message has been received.
+Indicates a *chat message* has been received.
 
 `|^~ACK <msg_id> <session> <acknowledged_msg>`
 
 **Where**:
   - `<msg_id>`: transient message ID of the acknowledged payload.
   - `<session>`: session ID from the acknowledged payload.
-  - `<acknowledged_msg>`: content of the acknowledged message (may include hub-specific decorations, such as nicknames).
+  - `<acknowledged_msg>`: content of the acknowledged chat message (may be modified to include hub-specific decorations, such as nicknames).
 
-> **Note:** The modification may be necessary for clients in hubs to see messages with appropriate context.
+> **Note:** The message modification may be necessary for clients in hubs to see their own messages with appropriate context.
 
 ## Keep-Alive Semaphore
 Signals connectivity, sent periodically (ideally every 3 seconds).
