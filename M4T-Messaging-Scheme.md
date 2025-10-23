@@ -56,32 +56,32 @@ Indicates the sender is active.
 `|^~SALVE <self>`
 
 **Where**:
-  - `<self>`: a self-identifying hash string.
+  - `<self>`: a self-identifying token string.
 
-> **Note:** Ideally, `<self>` should be a hash based on the sender's MAC address and the startup time of the chat program in milliseconds.  The sender should always send the same `<self>` string and should be retained in the sender's memory for the duration of the sender's chat program lifetime.
+> **Note:** Ideally, `<self>` should be a token based on the sender's MAC address and the startup time of the chat program in milliseconds.  The sender should always send the same `<self>` string and should be retained in the sender's memory for the duration of the sender's chat program lifetime.
 
 ## Simple Et Tu Salve
 Acknowledges the other peer’s identity. Also indicates that the sender is also active.
 
-`|^~E2SALVE <acknowledged_identity> <self>`
+`|^~E2SALVE <acknowledged_token> <self>`
 
 **Where**:
-  - `<acknowledged_hmac>`: the acknowledged identity hash of the other peer.
+  - `<acknowledged_token>`: the acknowledged identity token of the other peer.
   - `<self>`: a self-identifying hash string.
 
-> **Note:** Ideally, hash strings should be based on the sender/receiver's MAC address and the startup time of the chat program in milliseconds.  The `<self>` string must remain constant for the program’s lifetime.
+> **Note:** Ideally, token strings should be based on the sender/receiver's MAC address and the startup time of the chat program in milliseconds.  The `<self>` string must remain constant for the program’s lifetime.
 
 ## Chat Hub Et Tu Salve
 Acknowledges a user joining the hub and assigns a session discriminator.
 
-`|^~E2SALVE <acknowledged_hmac> <self> <session>`
+`|^~E2SALVE <acknowledged_token> <self> <session>`
 
 **Where**:
-  - `<acknowledged_hmac>`: the acknowledged identity of the other peer.
-  - `<self>`: hub’s identifying HMAC string.
+  - `<acknowledged_token>`: the acknowledged identity of the other peer.
+  - `<self>`: hub’s identifying token string.
   - `<session>`: session discriminator number that the client must use in all subsequent payloads.
 
-> **Note:** **Note:** Ideally, hash strings should be based on the client/hub's MAC address and the startup time of the chat program in milliseconds. The hub should always send the same `<self>` string and retain it for the duration of its lifetime.
+> **Note:** **Note:** Ideally, token strings should be based on the client/hub's MAC address and the startup time of the chat program in milliseconds. The hub should always send the same `<self>` string and retain it for the duration of its lifetime.
 
 ## General Message Acknowledgement (GMA)
 Indicates a *chat message* has been received.
