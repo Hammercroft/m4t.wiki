@@ -1,3 +1,4 @@
+# Overview
 The M4T messaging model is built around a 1:1 communication structure. Each peer sends messages to the other by:
 - Composing a **payload** consisting of:
   - a **transient message ID** (big-endian signed 16-bit integer),
