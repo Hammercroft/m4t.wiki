@@ -10,7 +10,7 @@ The M4T messaging model is built around a 1:1 communication structure. Each peer
 
 The entire payload must not exceed 800 bytes.
 
-The transient message ID should be retained in memory for at least 30 seconds or until after 64 messages have been received, in order to aid in identifying re-transmissions / replays of the same message. 
+The transient message ID should be retained in memory for at least 30 seconds or until after 64 messages have been received, in order to aid in identifying re-transmissions of the same message. *Due to the limitations of delivery via UDP, retransmission may be necessary to ensure that the message will reach the recipient.*
 
 This model can be extended using a **chat hub**, which mediates between multiple users (effectively forming a client-server relationship). To participate:
 
