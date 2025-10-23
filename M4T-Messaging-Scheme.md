@@ -58,7 +58,7 @@ Indicates the sender is active.
 **Where**:
   - `<self>`: a self-identifying hash string.
 
-> **Note:** Ideally, <self> should be a hash based on the sender's MAC address and the startup time of the chat program in milliseconds.  The sender should always send the same `<self>` string and should be retained in the sender's memory for the duration of the sender's chat program lifetime.
+> **Note:** Ideally, `<self>` should be a hash based on the sender's MAC address and the startup time of the chat program in milliseconds.  The sender should always send the same `<self>` string and should be retained in the sender's memory for the duration of the sender's chat program lifetime.
 
 ## Simple Et Tu Salve
 Acknowledges the other peer’s identity. Also indicates that the sender is also active.
@@ -72,14 +72,14 @@ Acknowledges the other peer’s identity. Also indicates that the sender is also
 > **Note:** Ideally, hash strings should be based on the sender/receiver's MAC address and the startup time of the chat program in milliseconds.  The `<self>` string must remain constant for the program’s lifetime.
 
 ## Chat Hub Et Tu Salve
-Acknowledges a user joining the hub and assigns a session number.
+Acknowledges a user joining the hub and assigns a session discriminator.
 
 `|^~E2SALVE <acknowledged_hmac> <self> <session>`
 
 **Where**:
   - `<acknowledged_hmac>`: the acknowledged identity of the other peer.
   - `<self>`: hub’s identifying HMAC string.
-  - `<session>`: session discriminator that the client must use in all subsequent payloads.
+  - `<session>`: session discriminator number that the client must use in all subsequent payloads.
 
 > **Note:** **Note:** Ideally, hash strings should be based on the client/hub's MAC address and the startup time of the chat program in milliseconds. The hub should always send the same `<self>` string and retain it for the duration of its lifetime.
 
@@ -113,11 +113,11 @@ Signals connectivity, sent periodically (ideally every 3 seconds).
 
 - A peer sends a **SALVE** semaphore.  
 - The receiver replies with **E2SALVE**.  
-- Both peers now have an active connection.
+- Both peers now know that they have an active connection.
 
 ## Hub Onboarding
 
 - A client sends a **SALVE** semaphore.  
-- The hub replies with **E2SALVE**, including a **session number**.  
+- The hub replies with **E2SALVE**, including a **session discriminator**.  
 - The client is registered as a session, and will now be a recipient for relayed messages. 
 - The client must use the assigned **session discriminator** for all subsequent payloads.
