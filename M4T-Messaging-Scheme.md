@@ -1,5 +1,3 @@
-# M4T Messaging Scheme
-
 The M4T messaging model is built around a 1:1 communication structure. Each peer sends messages to the other by:
 - Composing a **payload** consisting of:
   - a **transient message ID** (big-endian signed 16-bit integer),
@@ -24,7 +22,7 @@ Chat hubs primarily relay messages from known participants (sessions) to other s
 
 ---
 
-## Message Types
+# Message Types
 
 There are **four types of messages**, distinguished by their prefixes:
 
@@ -44,9 +42,9 @@ There are **four types of messages**, distinguished by their prefixes:
 
 ---
 
-## Standard Semaphores
+# Standard Semaphores
 
-### 1. Salve Semaphore
+## 1. Salve Semaphore
 Indicates the sender is active.
 
 `|^~SALVE <self>`
@@ -57,7 +55,7 @@ Indicates the sender is active.
 
 > **Note:** The sender should always send the same `<self>` string and should be retained in the sender's memory for the duration of the sender's chat program lifetime.
 
-### 2. Simple Et Tu Salve
+## 2. Simple Et Tu Salve
 Acknowledges the other peer’s identity.
 
 `|^~E2SALVE <acknowledged_hmac> <self>`
@@ -68,7 +66,7 @@ Acknowledges the other peer’s identity.
 
 > **Note:** The `<self>` string must remain constant for the program’s lifetime.
 
-### 3. Chat Hub Et Tu Salve
+## 3. Chat Hub Et Tu Salve
 Acknowledges a user joining the hub and assigns a session number.
 
 `|^~E2SALVE <acknowledged_hmac> <self> <session>`
@@ -80,7 +78,7 @@ Acknowledges a user joining the hub and assigns a session number.
 
 > **Note:** The hub should always send the same `<self>` string and retain it for the duration of its lifetime.
 
-### 4. General Message Acknowledgement (GMA)
+## 4. General Message Acknowledgement (GMA)
 Indicates a chat message has been received.
 
 `|^~ACK <msg_id> <session> <acknowledged_msg>`
@@ -92,7 +90,7 @@ Indicates a chat message has been received.
 
 > **Note:** The modification may be necessary for clients in hubs to see messages with appropriate context.
 
-### 5. Keep-Alive Semaphore
+## 5. Keep-Alive Semaphore
 Signals connectivity, sent periodically (ideally every 3 seconds).
 
 `|^~KA`
@@ -104,15 +102,15 @@ Signals connectivity, sent periodically (ideally every 3 seconds).
 
 ---
 
-## Communication Contracts
+# Communication Contracts
 
-### Simple Greeting
+## Simple Greeting
 
 - A peer sends a **SALVE** semaphore.  
 - The receiver replies with **E2SALVE**.  
 - Both peers now have an active connection.
 
-### Hub Onboarding
+## Hub Onboarding
 
 - A client sends a **SALVE** semaphore.  
 - The hub replies with **E2SALVE**, including a **session number**.  
