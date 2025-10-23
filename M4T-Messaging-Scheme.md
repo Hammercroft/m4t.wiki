@@ -9,6 +9,7 @@ The M4T messaging model is built around a 1:1 communication structure. Each peer
 - Delivering the payload over UDP to the peer's known listening address and port.
 
 The entire payload must not exceed 800 bytes.
+The session discriminator must be a value of zero.
 
 The transient message ID should be retained in memory for at least 30 seconds or until after 64 messages have been received, in order to aid in identifying re-transmissions of the same message. *Due to the limitations of delivery via UDP, retransmission may be necessary to ensure that the message will reach the recipient.*
 
