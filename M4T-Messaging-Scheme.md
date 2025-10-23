@@ -44,7 +44,7 @@ There are **four types of messages**, distinguished by their prefixes:
 
 # Standard Semaphores
 
-## 1. Salve Semaphore
+## Salve Semaphore
 Indicates the sender is active.
 
 `|^~SALVE <self>`
@@ -55,8 +55,8 @@ Indicates the sender is active.
 
 > **Note:** The sender should always send the same `<self>` string and should be retained in the sender's memory for the duration of the sender's chat program lifetime.
 
-## 2. Simple Et Tu Salve
-Acknowledges the other peer’s identity.
+## Simple Et Tu Salve
+Acknowledges the other peer’s identity. Also indicates that the sender is also active.
 
 `|^~E2SALVE <acknowledged_hmac> <self>`
 
@@ -66,7 +66,7 @@ Acknowledges the other peer’s identity.
 
 > **Note:** The `<self>` string must remain constant for the program’s lifetime.
 
-## 3. Chat Hub Et Tu Salve
+## Chat Hub Et Tu Salve
 Acknowledges a user joining the hub and assigns a session number.
 
 `|^~E2SALVE <acknowledged_hmac> <self> <session>`
@@ -78,7 +78,7 @@ Acknowledges a user joining the hub and assigns a session number.
 
 > **Note:** The hub should always send the same `<self>` string and retain it for the duration of its lifetime.
 
-## 4. General Message Acknowledgement (GMA)
+## General Message Acknowledgement (GMA)
 Indicates a chat message has been received.
 
 `|^~ACK <msg_id> <session> <acknowledged_msg>`
@@ -90,7 +90,7 @@ Indicates a chat message has been received.
 
 > **Note:** The modification may be necessary for clients in hubs to see messages with appropriate context.
 
-## 5. Keep-Alive Semaphore
+## Keep-Alive Semaphore
 Signals connectivity, sent periodically (ideally every 3 seconds).
 
 `|^~KA`
