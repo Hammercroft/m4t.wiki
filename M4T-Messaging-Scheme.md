@@ -55,20 +55,20 @@ Indicates the sender is active.
 `|^~SALVE <self>`
 
 **Where**:
-  - `<self>`: a self-identifying HMAC string.
+  - `<self>`: a self-identifying hash string.
 
-> **Note:** The sender should always send the same `<self>` string and should be retained in the sender's memory for the duration of the sender's chat program lifetime.
+> **Note:** Ideally, <self> should be a hash based on the sender's MAC address and the startup time of the chat program in milliseconds.  The sender should always send the same `<self>` string and should be retained in the sender's memory for the duration of the sender's chat program lifetime.
 
 ## Simple Et Tu Salve
 Acknowledges the other peer’s identity. Also indicates that the sender is also active.
 
-`|^~E2SALVE <acknowledged_hmac> <self>`
+`|^~E2SALVE <acknowledged_identity> <self>`
 
 **Where**:
-  - `<acknowledged_hmac>`: the acknowledged identity of the other peer.
-  - `<self>`: a self-identifying HMAC string.
+  - `<acknowledged_hmac>`: the acknowledged identity hash of the other peer.
+  - `<self>`: a self-identifying hash string.
 
-> **Note:** The `<self>` string must remain constant for the program’s lifetime.
+> **Note:** Ideally, hash strings should be based on the sender/receiver's MAC address and the startup time of the chat program in milliseconds.  The `<self>` string must remain constant for the program’s lifetime.
 
 ## Chat Hub Et Tu Salve
 Acknowledges a user joining the hub and assigns a session number.
@@ -80,7 +80,7 @@ Acknowledges a user joining the hub and assigns a session number.
   - `<self>`: hub’s identifying HMAC string.
   - `<session>`: session discriminator that the client must use in all subsequent payloads.
 
-> **Note:** The hub should always send the same `<self>` string and retain it for the duration of its lifetime.
+> **Note:** **Note:** Ideally, hash strings should be based on the client/hub's MAC address and the startup time of the chat program in milliseconds. The hub should always send the same `<self>` string and retain it for the duration of its lifetime.
 
 ## General Message Acknowledgement (GMA)
 Indicates a *chat message* has been received.
