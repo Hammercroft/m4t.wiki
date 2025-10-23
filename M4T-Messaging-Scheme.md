@@ -103,7 +103,7 @@ Signals connectivity, sent periodically (ideally every 3 seconds).
 
 ---
 
-# Communication Contracts
+# Standard Communication Contracts
 
 ## Simple Greeting
 
