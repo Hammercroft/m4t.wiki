@@ -81,7 +81,7 @@ Acknowledges a user joining the hub and assigns a session discriminator.
   - `<self>`: hub’s identifying token string.
   - `<session>`: session discriminator number that the client must use in all subsequent payloads.
 
-> **Note:** **Note:** Ideally, token strings should be based on the client/hub's MAC address and the startup time of the chat program in milliseconds. The hub should always send the same `<self>` string and retain it for the duration of its lifetime.
+> **Note:** Ideally, token strings should be based on the client/hub's MAC address and the startup time of the chat program in milliseconds. The hub should always send the same `<self>` string and retain it for the duration of its lifetime.
 
 ## General Message Acknowledgement (GMA)
 Indicates a *chat message* has been received.
